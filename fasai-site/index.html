@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>Fasai Thai Massage</title>
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lotus" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M24 41C15 35 15 19 24 7C33 19 33 35 24 41Z"/><path d="M24 41C11 39 6 27 8 18C16 20 22 28 24 41Z"/><path d="M24 41C37 39 42 27 40 18C32 20 26 28 24 41Z"/><path d="M24 41C8 42 3 34 3 28C11 28 20 32 24 41Z" opacity=".6"/><path d="M24 41C40 42 45 34 45 28C37 28 28 32 24 41Z" opacity=".6"/></g></symbol>
+  <symbol id="buddha" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4C22 7 22 9 24 11C26 9 26 7 24 4Z"/><circle cx="24" cy="17" r="6"/><path d="M12 40C12 30 17 25 24 25C31 25 36 30 36 40"/><path d="M10 41H38"/><path d="M18 33C21 36 27 36 30 33"/></g></symbol>
+  <symbol id="curtain" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M6 6H42"/><path d="M8 6C6 20 6 34 10 44M14 6C12 20 12 34 14 44M20 6C20 18 18 32 18 44"/><path d="M40 6C42 20 42 34 38 44M34 6C36 20 36 34 34 44M28 6C28 18 30 32 30 44"/></g></symbol>
+  <symbol id="towel" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M4 34L24 28L44 34L24 40Z"/><path d="M24 31C17 28 16 20 24 12C32 20 31 28 24 31Z"/><path d="M24 31C14 31 10 24 12 19C18 20 22 24 24 31ZM24 31C34 31 38 24 36 19C30 20 26 24 24 31Z" opacity=".7"/></g></symbol>
+</svg>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav class="top" aria-label="Hoofdmenu">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Fasai Thai Massage, home">Fasai <span class="thai">ฟ้าใส</span></a>
+    <div class="nav-r">
+      <div class="nav-links" id="navlinks">
+        <a href="index.html" data-page="home" data-en="Home">Home</a>
+        <a href="behandelingen.html" data-page="behandelingen" data-en="Treatments">Behandelingen</a>
+        <a href="kaart.html" data-page="kaart" data-en="Menu">Kaart</a>
+        <a href="salon.html" data-page="salon" data-en="Salon">Salon</a>
+        <a href="cultuur.html" data-page="cultuur" data-en="Culture">Cultuur</a>
+        <a href="contact.html" data-page="contact" data-en="Contact">Contact</a>
+      </div>
+      <div class="lang" role="group" aria-label="Taal / Language"><button type="button" id="l-nl" aria-pressed="true">NL</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div id="app" data-page="home">
+<header class="hero" data-side="r" data-hero="1">
+  <div class="wrap">
+    <p class="eyebrow"><span class="thai">สวัสดีค่ะ</span><span data-en="Welcome to">Welkom bij</span></p>
+    <h1 aria-label="Fasai"><span>F</span><span>a</span><span>s</span><span>a</span><span>i</span></h1>
+    <p class="meaning thai">ฟ้าใส <small data-en="clear sky">heldere hemel</small></p>
+    <p class="sub" data-en="Traditional Thai massage in Ghent.">Traditionele Thaise massage in Gent.</p>
+    <div class="cta"><a class="btn gold" href="kaart.html" data-en="Plan your visit">Plan je bezoek</a><a class="btn" href="behandelingen.html" data-en="See the treatments">Bekijk de behandelingen</a></div>
+    <div class="status" data-status></div>
+  </div>
+  <div class="scroll-hint" data-en="Scroll">Scroll</div>
+</header>
+<div class="marquee" aria-hidden="true"><div><span>สวัสดี</span><span>นวดไทย</span><span>สบายๆ</span><span>ขอบคุณ</span><span>ฟ้าใส</span><span>ใจเย็น</span><span>สวัสดี</span><span>นวดไทย</span><span>สบายๆ</span><span>ขอบคุณ</span><span>ฟ้าใส</span><span>ใจเย็น</span></div></div>
+
+<section data-side="l">
+  <div class="wrap"><div class="col">
+    <p class="eyebrow rv" data-en="Welcome">Welkom</p>
+    <h2 class="rv" data-en="A clear sky over Ghent">Een heldere hemel boven Gent</h2>
+    <p class="lede glass-text rv" data-en="Fasai is Thai for a clear sky. That is how the salon in Ledeberg is meant to feel: quiet, warm and light in the head. Here you get traditional Thai massage, given with time and attention.">Fasai is Thais voor een heldere hemel. Zo moet de salon in Ledeberg aanvoelen: stil, warm en licht in het hoofd. Hier krijg je traditionele Thaise massage, gegeven met tijd en aandacht.</p>
+    <div class="tiles">
+      <a class="tile panel rv" href="behandelingen.html"><b data-en="Treatments">Behandelingen</b><span data-en="Oil, back and neck, feet">Olie, rug en nek, voeten</span></a>
+      <a class="tile panel rv" href="kaart.html"><b data-en="Menu &amp; prices">Kaart en prijzen</b><span data-en="Every massage, every length">Elke massage, elke duur</span></a>
+      <a class="tile panel rv" href="salon.html"><b data-en="The salon">De salon</b><span data-en="Jade curtains, golden Buddhas">Jade gordijnen, gouden Boeddha's</span></a>
+      <a class="tile panel rv" href="cultuur.html"><b data-en="Thai culture">Thaise cultuur</b><span data-en="The words and ideas behind the massage">De woorden en ideeën achter de massage</span></a>
+    </div>
+  </div></div>
+</section>
+
+<section data-side="c">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv" data-en="From the menu">Uit de kaart</p>
+      <h2 class="rv" data-en="Four to start with">Vier om mee te beginnen</h2>
+    </div>
+    <div class="feat-grid" id="featured"></div>
+    <p style="margin-top:28px"><a class="link" href="kaart.html" data-en="See the full menu">Bekijk de hele kaart</a></p>
+  </div>
+</section>
+
+<section data-side="r">
+  <div class="wrap"><div class="col">
+    <p class="eyebrow rv" data-en="Visit">Bezoek</p>
+    <h2 class="rv" data-en="Come by in Ledeberg">Kom langs in Ledeberg</h2>
+    <div class="status rv" data-status></div>
+    <div class="card panel rv"><span class="tag" data-en="Opening hours">Openingstijden</span><table class="hours" id="hours"></table></div>
+    <p class="rv" style="color:var(--muted)">Ottergemsesteenweg 273, 9000 Gent</p>
+    <div class="cta rv"><a class="btn" href="contact.html" data-en="Contact &amp; route">Contact en route</a></div>
+  </div></div>
+</section>
+
+<section class="band" data-side="c">
+  <div class="wrap"><div class="box panel rv">
+    <h2 data-en="Ready to slow down?">Klaar om even te vertragen?</h2>
+    <div class="cta"><a class="btn gold" href="kaart.html" data-en="Plan your visit">Plan je bezoek</a><a class="btn" href="contact.html" data-en="Contact">Contact</a></div>
+  </div></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="big">ขอบคุณค่ะ<small>Khop khun kha &middot; <span data-en="thank you">dank je</span></small></div></div>
+      <div>
+        <h4 data-en="Pages">Pagina's</h4>
+        <ul>
+          <li><a href="index.html" data-en="Home">Home</a></li>
+          <li><a href="behandelingen.html" data-en="Treatments">Behandelingen</a></li>
+          <li><a href="kaart.html" data-en="Menu &amp; prices">Kaart en prijzen</a></li>
+          <li><a href="salon.html" data-en="The salon">De salon</a></li>
+          <li><a href="cultuur.html" data-en="Thai culture">Thaise cultuur</a></li>
+          <li><a href="contact.html" data-en="Contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Fasai Thai Massage</h4>
+        <address>Ottergemsesteenweg 273<br>9000 Gent<br>+32 493 81 31 59<br>fasaigent@gmail.com</address>
+      </div>
+    </div>
+    <div class="legal"><span>Fasai Thai Massage &middot; Ledeberg, Gent</span><span data-en="Open 10:00 to 22:00, closed on Sundays">Open 10:00 tot 22:00, zondag gesloten</span><span class="legal-links"><a href="juridische-info.html" data-en="Legal information">Juridische info</a><a href="privacy.html" data-en="Privacy">Privacy</a><a href="cookies.html" data-en="Cookies">Cookies</a></span></div>
+  </div>
+</footer>
+</div>
+<script src="js/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/lotus.js"></script>
+<script src="js/app.js"></script>
+</body></html>
