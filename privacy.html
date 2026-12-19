@@ -1,100 +1,44 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>Privacy | Fasai Thai Massage</title>
-<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="lotus" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M24 41C15 35 15 19 24 7C33 19 33 35 24 41Z"/><path d="M24 41C11 39 6 27 8 18C16 20 22 28 24 41Z"/><path d="M24 41C37 39 42 27 40 18C32 20 26 28 24 41Z"/><path d="M24 41C8 42 3 34 3 28C11 28 20 32 24 41Z" opacity=".6"/><path d="M24 41C40 42 45 34 45 28C37 28 28 32 24 41Z" opacity=".6"/></g></symbol>
-  <symbol id="buddha" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4C22 7 22 9 24 11C26 9 26 7 24 4Z"/><circle cx="24" cy="17" r="6"/><path d="M12 40C12 30 17 25 24 25C31 25 36 30 36 40"/><path d="M10 41H38"/><path d="M18 33C21 36 27 36 30 33"/></g></symbol>
-  <symbol id="curtain" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M6 6H42"/><path d="M8 6C6 20 6 34 10 44M14 6C12 20 12 34 14 44M20 6C20 18 18 32 18 44"/><path d="M40 6C42 20 42 34 38 44M34 6C36 20 36 34 34 44M28 6C28 18 30 32 30 44"/></g></symbol>
-  <symbol id="towel" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M4 34L24 28L44 34L24 40Z"/><path d="M24 31C17 28 16 20 24 12C32 20 31 28 24 31Z"/><path d="M24 31C14 31 10 24 12 19C18 20 22 24 24 31ZM24 31C34 31 38 24 36 19C30 20 26 24 24 31Z" opacity=".7"/></g></symbol>
-</svg>
-<canvas id="gl" aria-hidden="true"></canvas>
-<nav class="top" aria-label="Hoofdmenu">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Fasai Thai Massage, home">Fasai <span class="thai">ฟ้าใส</span></a>
-    <div class="nav-r">
-      <div class="nav-links" id="navlinks">
-        <a href="index.html" data-page="home" data-en="Home">Home</a>
-        <a href="behandelingen.html" data-page="behandelingen" data-en="Treatments">Behandelingen</a>
-        <a href="kaart.html" data-page="kaart" data-en="Menu">Kaart</a>
-        <a href="salon.html" data-page="salon" data-en="Salon">Salon</a>
-        <a href="cultuur.html" data-page="cultuur" data-en="Culture">Cultuur</a>
-        <a href="contact.html" data-page="contact" data-en="Contact">Contact</a>
-      </div>
-      <div class="lang" role="group" aria-label="Taal / Language"><button type="button" id="l-nl" aria-pressed="true">NL</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
-      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><span></span><span></span></button>
-    </div>
-  </div>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy | Fasai Thai Massage</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f2e9">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="legal-page">
+<div class="demo-bar" data-demo-bar><span>Voorstel / demo door Samuel, geen officiële website van Fasai Thai Massage</span><button type="button" data-demo-close aria-label="Sluit deze melding">×</button></div>
+<nav class="nav" aria-label="Hoofdmenu">
+  <a class="nav-logo" href="index.html" aria-label="Fasai, naar de startpagina"><img src="img/mark.svg" alt="" width="34" height="38"><span>Fasai</span></a>
+  <a class="btn" href="index.html#afspraak">Afspraak vragen</a>
 </nav>
-<div id="app" data-page="privacy">
-<header class="page-head" data-side="r">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Kruimelpad"><a href="index.html" data-en="Home">Home</a><span>/</span><span aria-current="page" data-en="Privacy">Privacy</span></nav>
-    <p class="eyebrow"><span class="thai">ความเป็นส่วนตัว</span></p>
-    <h1 data-en="Privacy">Privacy</h1>
-    <p class="lede" data-en="What we do with your data. In short: only what your appointment needs, and we never sell anything on.">Wat we met je gegevens doen. Kort: alleen wat nodig is voor je afspraak, en we verkopen niets door.</p>
-  </div>
-</header>
-<section data-side="r" style="padding-top:20px">
-  <div class="wrap"><div class="col juri-col">
-    <div class="panel juri">
-<p class="datum" data-en="Last updated: &lt;span class=&quot;ph&quot;&gt;[date]&lt;/span&gt;">Laatst bijgewerkt: <span class="ph">[datum]</span></p>
-<h2 data-en="Who is responsible">Wie is verantwoordelijk</h2>
-<p data-en="&lt;span class=&quot;ph&quot;&gt;[Name + legal form]&lt;/span&gt;, trading as Fasai Thai Massage, Ottergemsesteenweg 273, 9000 Ghent, company number &lt;span class=&quot;ph&quot;&gt;[0000.000.000]&lt;/span&gt;. Questions about your data: &lt;a href=&quot;mailto:fasaigent@gmail.com&quot;&gt;fasaigent@gmail.com&lt;/a&gt; or &lt;a href=&quot;tel:+32493813159&quot;&gt;+32 493 81 31 59&lt;/a&gt;."><span class="ph">[Naam + rechtsvorm]</span>, handelend als Fasai Thai Massage, Ottergemsesteenweg 273, 9000 Gent, ondernemingsnummer <span class="ph">[0000.000.000]</span>. Vragen over je gegevens: <a href="mailto:fasaigent@gmail.com">fasaigent@gmail.com</a> of <a href="tel:+32493813159">+32 493 81 31 59</a>.</p>
-<h2 data-en="This website asks for nothing">Deze website vraagt niets</h2>
-<p data-en="This site has no form, no account and no newsletter. We use no statistics, no ads and no social media buttons that watch along. The fonts and the 3D lotus are on our own site, so nothing goes to Google or other services.">Op deze site staat geen formulier, geen account en geen nieuwsbrief. We gebruiken geen statistieken, geen advertenties en geen knoppen van sociale media die meekijken. De lettertypes en de 3D-lotus staan op onze eigen site, dus er gaat niets naar Google of andere diensten.</p>
-<p data-en="If you pick a massage on the menu and click &amp;ldquo;Copy message&amp;rdquo;, the site writes a text on your own device. We only receive something when you send that message yourself.">Kies je op de kaart een massage en klik je op &ldquo;Kopieer bericht&rdquo;, dan maakt de site een tekst op je eigen toestel. Wij krijgen pas iets als jij dat bericht zelf verstuurt.</p>
-<h2 data-en="Which data, and why">Welke gegevens, en waarom</h2>
-<div class="table-scroll"><table class="juri-tabel"><thead><tr><th data-en="When">Wanneer</th><th data-en="Which data">Welke gegevens</th><th data-en="Why, and on what basis">Waarom en op welke grond</th><th data-en="How long">Hoe lang</th></tr></thead><tbody>
-<tr><td data-kop="Wanneer" data-en="You call or e-mail for an appointment">Je belt of mailt voor een afspraak</td><td data-kop="Welke gegevens" data-en="Your name, your phone number or e-mail address, the massage, the day and time, and what you tell us yourself">Je naam, je telefoonnummer of e-mailadres, de massage, de dag en het uur, en wat je ons zelf vertelt</td><td data-kop="Waarom en op welke grond" data-en="To arrange your appointment and let you know if anything changes. Basis: the agreement you make with us.">Om je afspraak te regelen en je te verwittigen als er iets verandert. Grond: de overeenkomst die je met ons sluit.</td><td data-kop="Hoe lang" data-en="&lt;span class=&quot;ph&quot;&gt;[e.g. up to 12 months after your last appointment]&lt;/span&gt;"><span class="ph">[bv. tot 12 maanden na je laatste afspraak]</span></td></tr>
-<tr><td data-kop="Wanneer" data-en="You tell us something about your health">Je vertelt ons iets over je gezondheid</td><td data-kop="Welke gegevens" data-en="For example an injury, a pregnancy or a spot that hurts">Bijvoorbeeld een blessure, een zwangerschap of een plek waar het pijn doet</td><td data-kop="Waarom en op welke grond" data-en="To massage safely and well. This is health data: we only use it because you give it to us yourself, with your explicit consent, and only for your massage.">Om veilig en goed te masseren. Dit zijn gezondheidsgegevens: we gebruiken ze alleen omdat jij ze ons zelf geeft, met jouw uitdrukkelijke toestemming, en alleen voor je massage.</td><td data-kop="Hoe lang" data-en="&lt;span class=&quot;ph&quot;&gt;[e.g. we do not write anything down, or: until you ask us to delete it]&lt;/span&gt;"><span class="ph">[bv. we schrijven niets op, of: tot je vraagt het te wissen]</span></td></tr>
-<tr><td data-kop="Wanneer" data-en="You pay">Je betaalt</td><td data-kop="Welke gegevens" data-en="The amount and what the payment terminal shows. Your card details go to your bank and the payment service, not to us.">Het bedrag en wat de betaalterminal toont. Je kaartgegevens gaan naar je bank en de betaaldienst, niet naar ons.</td><td data-kop="Waarom en op welke grond" data-en="To receive your payment and keep our accounts. Basis: the agreement and accounting law.">Om je betaling te ontvangen en onze boekhouding te doen. Grond: de overeenkomst en de boekhoudwet.</td><td data-kop="Hoe lang" data-en="Accounting records 10 years, as the law requires">Boekhoudstukken 10 jaar, zoals de wet vraagt</td></tr>
-<tr><td data-kop="Wanneer" data-en="You visit this website">Je bezoekt deze website</td><td data-kop="Welke gegevens" data-en="Your IP address and technical data, such as your browser, in the server logs">Je IP-adres en technische gegevens, zoals je browser, in de logboeken van de server</td><td data-kop="Waarom en op welke grond" data-en="To keep the site safe and available. Basis: legitimate interest. We do not look at or keep that data ourselves.">Om de site veilig en bereikbaar te houden. Grond: gerechtvaardigd belang. Wij bekijken of bewaren die gegevens niet zelf.</td><td data-kop="Hoe lang" data-en="&lt;span class=&quot;ph&quot;&gt;[retention period of the hosting provider]&lt;/span&gt;"><span class="ph">[termijn van de hostingprovider]</span></td></tr>
-</tbody></table></div>
-<h2 data-en="Who we share them with">Met wie delen we ze</h2>
-<ul>
-<li data-en="&lt;b&gt;Google (Gmail)&lt;/b&gt;: we e-mail from a Gmail address, so your e-mails are stored on Google&amp;rsquo;s servers."><b>Google (Gmail)</b>: we mailen via een Gmail-adres, dus je mails staan op de servers van Google.</li>
-<li data-en="&lt;b&gt;Our payment service&lt;/b&gt;: &lt;span class=&quot;ph&quot;&gt;[name of the payment terminal or bank]&lt;/span&gt;."><b>Onze betaaldienst</b>: <span class="ph">[naam van de betaalterminal of bank]</span>.</li>
-<li data-en="&lt;b&gt;Our accountant&lt;/b&gt;: &lt;span class=&quot;ph&quot;&gt;[name]&lt;/span&gt;, for the accounts."><b>Onze boekhouder</b>: <span class="ph">[naam]</span>, voor de boekhouding.</li>
-<li data-en="&lt;b&gt;Our hosting provider&lt;/b&gt;, which serves this website: &lt;span class=&quot;ph&quot;&gt;[name, e.g. GitHub Pages]&lt;/span&gt;."><b>Onze hostingprovider</b>, die deze website toont: <span class="ph">[naam, bv. GitHub Pages]</span>.</li>
-</ul>
-<p data-en="We never pass your data on to others for advertising, and we do not sell it.">We geven je gegevens nooit aan anderen voor reclame, en we verkopen ze niet.</p>
-<h2 data-en="Outside the European Union">Buiten de Europese Unie</h2>
-<p data-en="Google may also process data in the United States. The EU-US Data Privacy Framework applies to that. &lt;span class=&quot;ph&quot;&gt;[If hosting is outside the EU, e.g. GitHub in the US: name the country and the safeguard. Otherwise remove.]&lt;/span&gt;">Google kan gegevens ook in de Verenigde Staten verwerken. Daarvoor geldt het EU-VS Data Privacy Framework. <span class="ph">[Zit de hosting buiten de EU, bv. GitHub in de VS: vermeld het land en de waarborg. Anders weglaten.]</span></p>
-<h2 data-en="Your rights">Je rechten</h2>
-<p data-en="You can always ask which data we hold about you, and have it corrected or deleted. You can also object, have the processing restricted or receive a copy of your data. If you gave consent, for example for health data, you can withdraw it at any time. E-mail &lt;a href=&quot;mailto:fasaigent@gmail.com&quot;&gt;fasaigent@gmail.com&lt;/a&gt;, we reply within a month.">Je mag altijd vragen welke gegevens we van je hebben, en ze laten verbeteren of wissen. Je kan ook bezwaar maken, de verwerking laten beperken of je gegevens meekrijgen. Gaf je toestemming, bijvoorbeeld voor gezondheidsgegevens, dan kan je die altijd intrekken. Mail naar <a href="mailto:fasaigent@gmail.com">fasaigent@gmail.com</a>, we antwoorden binnen een maand.</p>
-<p data-en="Not happy with how we handle your data? You can file a complaint with the Belgian Data Protection Authority, Drukpersstraat 35, 1000 Brussels, &lt;a href=&quot;https://www.gegevensbeschermingsautoriteit.be&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;gegevensbeschermingsautoriteit.be&lt;/a&gt;.">Ben je niet tevreden over hoe we met je gegevens omgaan? Dan kan je klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel, <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener">gegevensbeschermingsautoriteit.be</a>.</p>
-<h2 data-en="Changes">Wijzigingen</h2>
-<p data-en="If we change this statement, you will see it in the date at the top.">Passen we deze verklaring aan, dan zie je dat aan de datum bovenaan.</p>
-    </div>
-  </div></div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><div class="big">ขอบคุณค่ะ<small>Khop khun kha &middot; <span data-en="thank you">dank je</span></small></div></div>
-      <div>
-        <h4 data-en="Pages">Pagina's</h4>
-        <ul>
-          <li><a href="index.html" data-en="Home">Home</a></li>
-          <li><a href="behandelingen.html" data-en="Treatments">Behandelingen</a></li>
-          <li><a href="kaart.html" data-en="Menu &amp; prices">Kaart en prijzen</a></li>
-          <li><a href="salon.html" data-en="The salon">De salon</a></li>
-          <li><a href="cultuur.html" data-en="Thai culture">Thaise cultuur</a></li>
-          <li><a href="contact.html" data-en="Contact">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Fasai Thai Massage</h4>
-        <address>Ottergemsesteenweg 273<br>9000 Gent<br>+32 493 81 31 59<br>fasaigent@gmail.com</address>
-      </div>
-    </div>
-    <div class="legal"><span>Fasai Thai Massage &middot; Ledeberg, Gent</span><span data-en="Open 10:00 to 22:00, closed on Sundays">Open 10:00 tot 22:00, zondag gesloten</span><span class="legal-links"><a href="juridische-info.html" data-en="Legal information">Juridische info</a><a href="privacy.html" data-en="Privacy">Privacy</a><a href="cookies.html" data-en="Cookies">Cookies</a></span></div>
+<main class="legal"><div class="wrap">
+<a class="back" href="index.html">Terug naar de website</a>
+<h1>Privacy</h1>
+<h2>Wie is verantwoordelijk?</h2>
+<p>Fasai Thai Massage, Ottergemsesteenweg 273, 9000 Gent, <a href="mailto:fasaigent@gmail.com">fasaigent@gmail.com</a>.</p>
+<h2>Welke gegevens?</h2>
+<p>Vraag je een afspraak of een cadeaubon aan, dan krijgen we je naam, je telefoonnummer en wat je kiest: de massage, de dag en het uur, of de gegevens voor de bon. Meer vragen we niet.</p>
+<h2>Hoe komen ze bij ons?</h2>
+<p>De website zelf bewaart en verstuurt niets. Als je op verzenden tikt, opent WhatsApp of je eigen mailprogramma met het bericht klaar. Jij drukt op verzenden. Daarna loopt het bericht via WhatsApp of via je mail naar ons.</p>
+<h2>Waarvoor?</h2>
+<p>Om je afspraak of je cadeaubon te regelen en je te contacteren als er iets verandert. Dat mag omdat je het zelf vraagt.</p>
+<h2>Hoe lang?</h2>
+<p>We bewaren je bericht tot een maand na je afspraak. Voor een cadeaubon bewaren we de gegevens tot de bon gebruikt of verlopen is.</p>
+<h2>Je rechten</h2>
+<p>Je mag je gegevens inkijken, laten verbeteren of laten wissen. Stuur een mail naar <a href="mailto:fasaigent@gmail.com">fasaigent@gmail.com</a>. Ben je niet tevreden, dan kan je terecht bij de Gegevensbeschermingsautoriteit, <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">gegevensbeschermingsautoriteit.be</a>.</p>
+</div></main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img class="foot-logo" src="img/logo-fasai-licht.svg" alt="Fasai Thai Massage" width="260" height="114">
+    <p>Ottergemsesteenweg 273, 9000 Gent · 0493 81 31 59 · fasaigent@gmail.com</p>
+    <nav class="foot-legal" aria-label="Juridisch"><a href="juridische-info.html">Juridische info</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></nav>
+    <p class="foot-demo">Voorstel / demo door Samuel, geen officiële website van Fasai Thai Massage.</p>
   </div>
 </footer>
-</div>
-<script src="js/three.min.js"></script>
-<script src="js/data.js"></script>
-<script src="js/lotus.js"></script>
-<script src="js/app.js"></script>
-</body></html>
+<script src="js/legal.js"></script>
+</body>
+</html>

@@ -1,18 +1,45 @@
-/* Shared data: the price list from fasaithaimassage.be and basic business info. */
+/* Alle gegevens van Fasai op één plek. Prijzen en uren komen van de huidige website van Fasai (december 2026). */
 window.FASAI = {
-  phone: "+32 493 81 31 59",
+  name: "Fasai Thai Massage",
+  address: "Ottergemsesteenweg 273",
+  city: "9000 Gent",
+  phone: "0493 81 31 59",
+  phoneIntl: "+32 493 81 31 59",
+  phoneHref: "tel:+32493813159",
+  whatsapp: "32493813159",
   email: "fasaigent@gmail.com",
-  menu: [
-    { k: "relax", n: { nl: "Relaxmassage", en: "Relaxation massage" }, p: { 60: 70 }, d: { nl: "Rustige massage om los te laten.", en: "A calm massage to let go." } },
-    { k: "oil", n: { nl: "Thai-Oil-Aroma", en: "Thai oil aroma" }, p: { 60: 70 }, d: { nl: "Warme olie en gerichte knedingen over rug en ledematen.", en: "Warm oil and focused kneading over back and limbs." } },
-    { k: "herbs", n: { nl: "Thai-Kruiden", en: "Thai herbs" }, p: { 60: 70 }, d: { nl: "Thaise massage met kruiden.", en: "Thai massage with herbs." } },
-    { k: "hot", n: { nl: "Thai-Hotstone", en: "Thai hot stone" }, p: { 60: 85, 90: 130 }, d: { nl: "Massage met warme stenen.", en: "Massage with warm stones." } },
-    { k: "yoga", n: { nl: "Thai-Yoga", en: "Thai yoga" }, p: { 60: 70 }, d: { nl: "Rekken en mobiliseren in Thaise stijl.", en: "Stretching and mobilising, Thai style." } },
-    { k: "sport", n: { nl: "Thai-Sport", en: "Thai sport" }, p: { 60: 80 }, d: { nl: "Voor gespannen of vermoeide spieren.", en: "For tense or tired muscles." } },
-    { k: "face", n: { nl: "Gezicht, hoofd, schouders, voeten", en: "Face, head, shoulders, feet" }, p: { 45: 55 }, d: { nl: "Een korte sessie van top tot teen.", en: "A short session from head to toe." } },
-    { k: "four", n: { nl: "4 handen, 2 dames", en: "4 hands, 2 ladies" }, p: { 60: 140 }, d: { nl: "Twee masseuses tegelijk.", en: "Two masseuses at once." } },
-    { k: "duo", n: { nl: "Duo", en: "Duo" }, p: { 60: 140 }, d: { nl: "Samen op bezoek? Vraag naar de duo-behandeling.", en: "Visiting together? Ask about the duo treatment." } },
-    { k: "std", n: { nl: "Algemene massage", en: "General massage" }, p: { 45: 55, 90: 110 }, d: { nl: "Kort of lang, jij kiest.", en: "Short or long, you choose." } }
+  maps: "https://www.google.com/maps/search/?api=1&query=Fasai+Thai+Massage+Ottergemsesteenweg+273+9000+Gent",
+  appleMaps: "https://maps.apple.com/?q=Fasai+Thai+Massage&address=Ottergemsesteenweg+273,9000+Gent",
+  osm: "https://www.openstreetmap.org/search?query=Ottergemsesteenweg%20273%2C%209000%20Gent",
+
+  /* demo: true toont het bericht in een venster in plaats van het naar Fasai te sturen */
+  demo: true,
+
+  /* 0 = zondag ... 6 = zaterdag */
+  hours: { 0: null, 1: ["10:00", "22:00"], 2: ["10:00", "22:00"], 3: ["10:00", "22:00"], 4: ["10:00", "22:00"], 5: ["10:00", "22:00"], 6: ["10:00", "22:00"] },
+  /* uitzonderingen, bv. "2026-12-25": null of ["10:00","18:00"] */
+  special: {},
+
+  /* d = duur in minuten : prijs in euro */
+  massages: [
+    { id: "relax", name: "Relaxmassage", p: { 60: 70 }, desc: "Een rustige massage van het hele lichaam, om te ontspannen.", why: ["rust"] },
+    { id: "olie", name: "Thai-Oil-Aroma", p: { 60: 70 }, desc: "Warme olie over rug en ledematen. De knedingen werken diep door in je spieren.", why: ["rust", "pijn"] },
+    { id: "kruiden", name: "Thai-Kruiden", p: { 60: 70 }, desc: "Thaise massage met warme kruidenstempels.", why: ["pijn", "anders"] },
+    { id: "hotstone", name: "Thai-Hotstone", p: { 60: 85, 90: 130 }, desc: "Massage met warme stenen. Ook als lange sessie van anderhalf uur.", why: ["rust", "anders", "pijn"] },
+    { id: "yoga", name: "Thai-Yoga", p: { 60: 70 }, desc: "Traditionele Thaise massage met drukpunten en rekken.", why: ["sport", "pijn"] },
+    { id: "sport", name: "Thai-Sport", p: { 60: 80 }, desc: "Stevige massage voor wie veel sport of stijve spieren heeft.", why: ["sport", "pijn"] },
+    { id: "kort", name: "Gezicht, hoofd, schouders en voeten", p: { 45: 55 }, desc: "Een korte behandeling van gezicht, hoofd, schouders en voeten.", why: ["rust", "kort"] },
+    { id: "vierhanden", name: "4 handen", p: { 60: 140 }, desc: "Twee masseuses masseren je tegelijk.", why: ["anders"] },
+    { id: "duo", name: "Duo", p: { 60: 140 }, desc: "Voor twee personen, naast elkaar in dezelfde kamer.", why: ["samen"] },
+    { id: "vrij", name: "Korter of langer", p: { 45: 55, 90: 110 }, desc: "Een massage van 45 minuten of anderhalf uur. Zeg bij je afspraak welke massage je wil.", why: ["kort", "lang"] }
   ],
-  featured: ["oil", "hot", "sport", "face"]
+
+  gallery: [
+    { src: "img/bedden.jpg", alt: "De behandelkamer met twee bedden en groene gordijnen" },
+    { src: "img/gordijnen.jpg", alt: "Twee bedden met handdoeken gevouwen als lotus" },
+    { src: "img/kamer.jpg", alt: "Een bed, warme lampen en een plant" },
+    { src: "img/ingang.jpg", alt: "De ingang met planten en een beschilderde deur" },
+    { src: "img/gevel.jpg", alt: "De gevel van Fasai met de groene lotus op de deur" },
+    { src: "img/kruiden.jpg", alt: "Kruidenstempels en olie op een houten plateau" }
+  ]
 };
