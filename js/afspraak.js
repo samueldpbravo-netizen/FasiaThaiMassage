@@ -11,7 +11,7 @@
       "<small>" + U.dur(d) + "</small>€" + m.p[d] + "</button>";
   }
   $("[data-prices]").innerHTML = F.massages.map(function (m) {
-    return '<li class="price"><div><h3>' + U.esc(m.name) + "</h3><p>" + U.esc(m.desc) + "</p></div>" +
+    return '<li class="price"><div><h3>' + U.esc(m.name) + "</h3><p>" + U.esc(m.short) + "</p></div>" +
       DURS.map(function (d) { return m.p[d] ? pbtn(m, d) : '<span class="pnone" aria-hidden="true">·</span>'; }).join("") + "</li>";
   }).join("");
 
@@ -106,11 +106,21 @@
   });
   fillTimes();
 
-  /* ---------- welke massage ---------- */
-  var adv = $("[data-advice]");
-  function advise() {
-    var w = ($('input[name=why]:checked') || {}).value, l = +(($('input[name=len]:checked') || {}).value || 0);
-    if (!w) { adv.innerHTML = ""; return; }
+  /* vakjes die verschijnen schuiven open in plaats van te verspringen */
+  $$("[data-grow]", form).forEach(function (g) {
+    var kid = g.firstElementChild;
+    function fit() { g.style.height = (kid.textContent.trim() ? kid.offsetHeight : 0) + "px"; g.classList.toggle("open", !!kid.textContent.trim()); }
+    new MutationObserver(fit).observe(kid, { childList: true, characterData: true, subtree: true });
+    window.addEventListener("resize", fit);
+    fit();
+  });
+
+  /* ---------- welke massage ----------
+     De hoogte van het vak schuift mee, zodat de rest van de pagina niet verspringt. */
+  var box = $("[data-advice]"), inn = $("[data-advice-in]"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, tmr = 0, last = "";
+  function render() {
+    var w = ($("input[name=why]:checked") || {}).value, l = +(($("input[name=len]:checked") || {}).value || 0);
+    if (!w) return '<p class="adv-empty">Kies waarvoor je komt. Je voorstel verschijnt hier.</p>';
     var list = F.massages.filter(function (m) { return m.why.indexOf(w) > -1; }), note = "";
     if (l) {
       var fit = list.filter(function (m) { return m.p[l]; });
@@ -122,12 +132,29 @@
       if (fit.length) list = fit;
       if ((l === 45 || l === 90) && w !== "samen" && list.indexOf(byId("vrij")) < 0) list.push(byId("vrij"));
     }
-    list = list.slice(0, 3);
-    adv.innerHTML = (note ? '<p class="adv-note">' + note + "</p>" : "") + list.map(function (m) {
+    return (note ? '<p class="adv-note">' + note + "</p>" : "") + list.slice(0, 3).map(function (m, i) {
       var ds = DURS.filter(function (d) { return m.p[d] && (!l || d === l || !m.p[l]); });
-      return '<div class="adv"><h3>' + U.esc(m.name) + "</h3><p>" + U.esc(m.desc) + '</p><div class="chips">' + ds.map(function (d) { return pbtn(m, d); }).join("") + "</div></div>";
-    }).join("") + '<p class="adv-note">Tik op een prijs om die massage in je afspraak te zetten.</p>';
-    summary();
+      return '<div class="adv" style="--i:' + i + '"><div><h3>' + U.esc(m.name) + "</h3><p>" + U.esc(m.desc) + '</p></div><div class="chips">' + ds.map(function (d) { return pbtn(m, d); }).join("") + "</div></div>";
+    }).join("");
+  }
+  function advise() {
+    var html = render();
+    if (html === last) return;
+    var first = !last;
+    last = html;
+    clearTimeout(tmr);
+    if (first || calm) { inn.innerHTML = html; summary(); return; }
+    box.style.height = box.offsetHeight + "px";
+    inn.classList.add("out");
+    tmr = setTimeout(function () {
+      inn.innerHTML = html;
+      summary();
+      inn.classList.remove("out");
+      inn.classList.add("in");
+      box.style.height = inn.offsetHeight + "px";
+      tmr = setTimeout(function () { box.style.height = ""; inn.classList.remove("in"); }, 700);
+    }, 150);
   }
   $$("[data-quiz] input").forEach(function (i) { i.addEventListener("change", advise); });
+  advise();
 })();

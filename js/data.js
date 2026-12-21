@@ -20,18 +20,18 @@ window.FASAI = {
   /* uitzonderingen, bv. "2026-12-25": null of ["10:00","18:00"] */
   special: {},
 
-  /* d = duur in minuten : prijs in euro */
+  /* p = duur in minuten : prijs in euro. short = regel in de prijslijst, desc = uitleg in de keuzehulp */
   massages: [
-    { id: "relax", name: "Relaxmassage", p: { 60: 70 }, desc: "Een rustige massage van het hele lichaam, om te ontspannen.", why: ["rust"] },
-    { id: "olie", name: "Thai-Oil-Aroma", p: { 60: 70 }, desc: "Warme olie over rug en ledematen. De knedingen werken diep door in je spieren.", why: ["rust", "pijn"] },
-    { id: "kruiden", name: "Thai-Kruiden", p: { 60: 70 }, desc: "Thaise massage met warme kruidenstempels.", why: ["pijn", "anders"] },
-    { id: "hotstone", name: "Thai-Hotstone", p: { 60: 85, 90: 130 }, desc: "Massage met warme stenen. Ook als lange sessie van anderhalf uur.", why: ["rust", "anders", "pijn"] },
-    { id: "yoga", name: "Thai-Yoga", p: { 60: 70 }, desc: "Traditionele Thaise massage met drukpunten en rekken.", why: ["sport", "pijn"] },
-    { id: "sport", name: "Thai-Sport", p: { 60: 80 }, desc: "Stevige massage voor wie veel sport of stijve spieren heeft.", why: ["sport", "pijn"] },
-    { id: "kort", name: "Gezicht, hoofd, schouders en voeten", p: { 45: 55 }, desc: "Een korte behandeling van gezicht, hoofd, schouders en voeten.", why: ["rust", "kort"] },
-    { id: "vierhanden", name: "4 handen", p: { 60: 140 }, desc: "Twee masseuses masseren je tegelijk.", why: ["anders"] },
-    { id: "duo", name: "Duo", p: { 60: 140 }, desc: "Voor twee personen, naast elkaar in dezelfde kamer.", why: ["samen"] },
-    { id: "vrij", name: "Korter of langer", p: { 45: 55, 90: 110 }, desc: "Een massage van 45 minuten of anderhalf uur. Zeg bij je afspraak welke massage je wil.", why: ["kort", "lang"] }
+    { id: "relax", name: "Relaxmassage", p: { 60: 70 }, short: "Rustig, het hele lichaam", desc: "Een rustige massage van het hele lichaam, om te ontspannen.", why: ["rust"] },
+    { id: "olie", name: "Thai-Oil-Aroma", p: { 60: 70 }, short: "Warme olie, diep in de spieren", desc: "Warme olie over rug en ledematen. De knedingen werken diep door in je spieren.", why: ["rust", "pijn"] },
+    { id: "kruiden", name: "Thai-Kruiden", p: { 60: 70 }, short: "Met warme kruidenstempels", desc: "Thaise massage met warme kruidenstempels.", why: ["pijn", "anders"] },
+    { id: "hotstone", name: "Thai-Hotstone", p: { 60: 85, 90: 130 }, short: "Met warme stenen", desc: "Massage met warme stenen. Ook als lange sessie van anderhalf uur.", why: ["rust", "anders", "pijn"] },
+    { id: "yoga", name: "Thai-Yoga", p: { 60: 70 }, short: "Drukpunten en rekken", desc: "Traditionele Thaise massage met drukpunten en rekken.", why: ["sport", "pijn"] },
+    { id: "sport", name: "Thai-Sport", p: { 60: 80 }, short: "Stevig, voor stijve spieren", desc: "Stevige massage voor wie veel sport of stijve spieren heeft.", why: ["sport", "pijn"] },
+    { id: "kort", name: "Gezicht, hoofd, schouders en voeten", p: { 45: 55 }, short: "Een korte behandeling", desc: "Een korte behandeling van gezicht, hoofd, schouders en voeten.", why: ["rust", "kort"] },
+    { id: "vierhanden", name: "4 handen", p: { 60: 140 }, short: "Twee masseuses tegelijk", desc: "Twee masseuses masseren je tegelijk.", why: ["anders"] },
+    { id: "duo", name: "Duo", p: { 60: 140 }, short: "Voor twee personen, naast elkaar", desc: "Voor twee personen, naast elkaar in dezelfde kamer.", why: ["samen"] },
+    { id: "vrij", name: "Korter of langer", p: { 45: 55, 90: 110 }, short: "Zeg zelf welke massage je wil", desc: "Een massage van 45 minuten of anderhalf uur. Zeg bij je afspraak welke massage je wil.", why: ["kort", "lang"] }
   ],
 
   gallery: [
@@ -39,7 +39,6 @@ window.FASAI = {
     { src: "img/gordijnen.jpg", alt: "Twee bedden met handdoeken gevouwen als lotus" },
     { src: "img/kamer.jpg", alt: "Een bed, warme lampen en een plant" },
     { src: "img/ingang.jpg", alt: "De ingang met planten en een beschilderde deur" },
-    { src: "img/gevel.jpg", alt: "De gevel van Fasai met de groene lotus op de deur" },
-    { src: "img/kruiden.jpg", alt: "Kruidenstempels en olie op een houten plateau" }
+    { src: "img/gevel.jpg", alt: "De gevel van Fasai met de groene lotus op de deur" }
   ]
 };

@@ -121,5 +121,8 @@
     if (x) x.addEventListener("click", function () { b.remove(); try { sessionStorage.setItem("fasai-demo-x", "1"); } catch (e) {} });
   }
 
+  /* niet inzoomen met twee vingers (iOS negeert de viewport-regel) */
+  ["gesturestart", "gesturechange"].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
+
   fill(); status(); setInterval(status, 60000); nav(); gallery(); modalInit(); demoBar();
 })();
