@@ -6,6 +6,7 @@ Gewone HTML, CSS en JavaScript. Geen build, geen cookies, geen lettertypes van G
 
 ## Wat de site doet
 
+- **Laadscherm** (`js/laad.js`, `css/laad.css`): een lotus gaat blad per blad open, daarna schuift het gordijn open. Duurt minstens anderhalve seconde en hoogstens 6,5 seconden. Niet bij "minder beweging", bij een link met # of als je van een andere pagina van deze site komt.
 - **Hero**: de groene gordijnen van het salon schuiven open voor een lichte muur, en daar staat Fasai. Het is stof in 3D (`js/gordijn.js`, geen video en geen bibliotheek): de plooien schuiven samen, de onderkant loopt na en hangt rustig uit. Dan gaat de lotus open en tekenen de oranje lijnen zich. Met de muis kan je langs de stof strijken. Kan een toestel geen 3D aan, dan staan er rustige plooien aan de zijkant.
 - **Logo opnieuw getekend in vector**: het logo bestond enkel als kleine, onscherpe afbeelding. Nu scherp op elk scherm en drukklaar:
   - `img/logo-fasai.svg` (donker op licht) en `img/logo-fasai-licht.svg` (licht op donker), met "FASAI" en "THAI MASSAGE";

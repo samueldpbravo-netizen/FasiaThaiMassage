@@ -1,0 +1,11 @@
+/* Laadscherm: een lotus op het water, zie js/laad.js */
+.laad{display:none}
+.laadt .laad,.opent .laad{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:none;background:#1b443b}
+.laadt .laad{pointer-events:auto;touch-action:none}
+.laad svg{width:min(66vw,44vh,460px);height:auto;overflow:visible}
+.opent .laad{background:transparent;transition:background .7s ease}
+.opent .laad svg{opacity:0;transform:translateY(-10px);transition:opacity .5s ease,transform .7s ease}
+/* de hero wacht tot het laadscherm opengaat */
+.laadt .hero,.laadt .hero *,.laadt .hero *::before,.laadt .hero *::after{animation-play-state:paused!important}
+/* de lotus is al open: achter het gordijn staat ze klaar en wordt alleen de figuur getekend */
+.metlaad .hero-mark .pt{animation:none;opacity:1;transform:none}

@@ -13,7 +13,7 @@
   var M = 16;                       /* punten in de hoogte waarmee we het hangen uitrekenen */
   var W = 0, H = 0, dpr = 1, S = {}; /* maten */
   var pos = new Float32Array(M), vel = new Float32Array(M);
-  var cloth, soft, buf = {}, raf = 0, start = 0, prev = 0, slow = 0, done = calm, seen = true;
+  var cloth, soft, buf = {}, raf = 0, start = 0, prev = 0, slow = 0, stil = 0, wacht = .35, klok = 0, done = calm, seen = true;
 
   /* ---------- stof ---------- */
   var PLACE = [
@@ -189,7 +189,9 @@
   function loop(now) {
     raf = 0;
     now /= 1000;
-    if (!start) start = now;
+    /* onder het laadscherm hangt het gordijn al dicht, het gaat pas open als dat weg is */
+    if (!start && document.documentElement.classList.contains("laadt")) { if (!stil) { stil = 1; draw(); } raf = requestAnimationFrame(loop); return; }
+    if (!start) { start = now; prev = 0; wacht = stil ? .08 : .35; }
     var gap = prev ? now - prev : .016, left = Math.min(.05, gap), i, q, e;
     /* trage computer: eerst minder scherp tekenen, en gaat het dan nog niet, meteen open */
     if (!done && gap > .06 && ++slow === 4) { dpr = .75; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
@@ -198,12 +200,12 @@
     while (left > 1e-6) {
       var d = Math.min(left, 1 / 480);
       if (!done) {
-        q = Math.max(0, Math.min(1, (now - left - start - .35) / 2.7));
+        q = Math.max(0, Math.min(1, (klok - wacht) / 2.7));
         e = q < .5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2;
         pos[0] = S.closed + (S.open - S.closed) * e;
         if (q >= 1) done = true;
       }
-      step(d); left -= d;
+      step(d); left -= d; klok += d; /* eigen klok: een haperend beeld geeft geen zweepslag in de stof */
     }
     draw();
     var move = 0;

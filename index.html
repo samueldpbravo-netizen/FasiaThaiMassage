@@ -10,9 +10,18 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/laad.css">
 <script>document.documentElement.className = "js";</script>
+<script>(function(d,l){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||l.hash||(performance.getEntriesByType("navigation")[0]||{}).type==="back_forward"||document.referrer.indexOf(l.origin+l.pathname.replace(/[^\/]*$/,""))===0)return;d.classList.add("laadt","metlaad");setTimeout(function(){d.classList.remove("laadt")},6500)}catch(e){}})(document.documentElement,location)</script>
 </head>
 <body>
+<div class="laad" data-laad aria-hidden="true">
+  <svg viewBox="-40 0 480 330">
+    <g fill="none" stroke="#f4efe3" stroke-width="2.4"><ellipse data-kring cx="200" cy="262"/><ellipse data-kring cx="200" cy="262"/><ellipse data-kring cx="200" cy="262"/></g>
+    <g fill="#f4efe3" data-lotus><path data-blad="5" d="M381,244C370,228 354,213 342,208C338,206 336,206 333,207C310,219 288,226 272,229C267,230 265,233 266,237C274,250 284,268 286,288C287,292 290,293 294,293C320,292 360,275 381,244Z"/><path data-blad="4" d="M19,244C30,228 46,213 58,208C62,206 64,206 67,207C90,219 112,226 128,229C133,230 135,233 134,237C126,250 116,268 114,288C113,292 110,293 106,293C80,292 40,275 19,244Z"/><path data-blad="3" d="M245,212C290,212 342,190 352,160C358,140 358,118 354,106C352,100 348,99 342,99L292,101C284,102 281,106 280,112C276,150 262,185 245,212Z"/><path data-blad="2" d="M155,212C110,212 58,190 48,160C42,140 42,118 46,106C48,100 52,99 58,99L108,101C116,102 119,106 120,112C124,150 138,185 155,212Z"/><path data-blad="1" d="M200,14C232,40 263,80 263,120C263,165 225,200 200,224C175,200 137,165 137,120C137,80 168,40 200,14Z"/></g>
+  </svg>
+</div>
+<!-- /laad -->
 <a class="skip" href="#massages">Naar de massages</a>
 
 <div class="demo-bar" data-demo-bar>
@@ -181,6 +190,7 @@
   </div>
 </div>
 
+<script src="js/laad.js"></script>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 <script src="js/afspraak.js"></script>
