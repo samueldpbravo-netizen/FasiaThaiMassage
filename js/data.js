@@ -30,8 +30,9 @@ window.FASAI = {
     { id: "sport", name: "Thai-Sport", p: { 60: 80 }, short: "Stevig, voor stijve spieren", desc: "Stevige massage voor wie veel sport of stijve spieren heeft.", why: ["sport", "pijn"] },
     { id: "kort", name: "Gezicht, hoofd, schouders en voeten", p: { 45: 55 }, short: "Een korte behandeling", desc: "Een korte behandeling van gezicht, hoofd, schouders en voeten.", why: ["rust", "kort"] },
     { id: "vierhanden", name: "4 handen", p: { 60: 140 }, short: "Twee masseuses tegelijk", desc: "Twee masseuses masseren je tegelijk.", why: ["anders"] },
-    { id: "duo", name: "Duo", p: { 60: 140 }, short: "Voor twee personen, naast elkaar", desc: "Voor twee personen, naast elkaar in dezelfde kamer.", why: ["samen"] },
-    { id: "vrij", name: "Korter of langer", p: { 45: 55, 90: 110 }, short: "Zeg zelf welke massage je wil", desc: "Een massage van 45 minuten of anderhalf uur. Zeg bij je afspraak welke massage je wil.", why: ["kort", "lang"] }
+    { id: "duo", name: "Duo", p: { 60: 140 }, short: "Voor twee personen, naast elkaar", desc: "Voor twee personen, naast elkaar in dezelfde kamer.", why: ["samen"] }
+    /* Op de oude site staat ook "45 minutes" €55 en 90 minuten €110, zonder te zeggen voor welke massages.
+       Weet Fasai dat, zet die prijzen dan bij de juiste massage, bv. p: { 45: 55, 60: 70, 90: 110 }. */
   ],
 
   gallery: [

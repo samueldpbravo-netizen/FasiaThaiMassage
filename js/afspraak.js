@@ -12,7 +12,7 @@
   }
   $("[data-prices]").innerHTML = F.massages.map(function (m) {
     return '<li class="price"><div><h3>' + U.esc(m.name) + "</h3><p>" + U.esc(m.short) + "</p></div>" +
-      DURS.map(function (d) { return m.p[d] ? pbtn(m, d) : '<span class="pnone" aria-hidden="true">·</span>'; }).join("") + "</li>";
+      '<div class="chips">' + DURS.filter(function (d) { return m.p[d]; }).map(function (d) { return pbtn(m, d); }).join("") + "</div></li>";
   }).join("");
 
   /* ---------- afspraakformulier ---------- */
@@ -124,13 +124,8 @@
     var list = F.massages.filter(function (m) { return m.why.indexOf(w) > -1; }), note = "";
     if (l) {
       var fit = list.filter(function (m) { return m.p[l]; });
-      if (!fit.length) {
-        var other = F.massages.filter(function (m) { return m.p[l] && (m.why.indexOf(w) > -1 || m.id === "vrij"); });
-        if (w !== "samen" && other.length) fit = other;
-        else note = "Niet in " + U.durLong(l) + ". Dit komt het dichtst in de buurt.";
-      }
       if (fit.length) list = fit;
-      if ((l === 45 || l === 90) && w !== "samen" && list.indexOf(byId("vrij")) < 0) list.push(byId("vrij"));
+      else note = "Deze duren een uur. Wil je liever " + U.durLong(l) + ", schrijf het dan bij je opmerking.";
     }
     return (note ? '<p class="adv-note">' + note + "</p>" : "") + list.slice(0, 3).map(function (m, i) {
       var ds = DURS.filter(function (d) { return m.p[d] && (!l || d === l || !m.p[l]); });
