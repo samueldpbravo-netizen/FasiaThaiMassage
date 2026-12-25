@@ -328,3 +328,6 @@ section{position:relative;overflow-x:clip;scroll-margin-top:70px}
   .hero-mark .draw{animation:none!important;stroke-dashoffset:0}
   .advice,.grow{transition:none}
 }
+
+/* geen los woord op de laatste regel */
+p, li, dd, figcaption { text-wrap: pretty; }
